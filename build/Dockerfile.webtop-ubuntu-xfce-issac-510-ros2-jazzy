@@ -1,0 +1,20 @@
+FROM ledanghuy/ubuntu2404:webtop-ubuntu-xfce
+# COPY download /config/Desktop/issac-sim
+USER dockremap
+COPY ros_jazzy .
+RUN bash setup.sh
+COPY gazebo_harmonic .
+RUN bash setup.sh
+COPY webots .
+RUN bash setup.sh
+COPY gazebo_harmonic .
+RUN bash setup.sh 
+COPY jupyter .
+RUN bash setup.sh 
+COPY vscode .
+RUN bash setup.sh
+COPY opencv .
+RUN bash setup.sh
+
+USER root
+COPY code-server.desktop /etc/xdg/autostart/code-server.desktop

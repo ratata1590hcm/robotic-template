@@ -1,0 +1,68 @@
+services:
+  webtop-ubuntu-xfce-issac-510:
+    image: ledanghuy/ubuntu2404:webtop-ubuntu-xfce-issac-510
+    build:
+      context: build
+      dockerfile: Dockerfile.webtop-ubuntu-xfce-issac-510
+    privileged: true
+    restart: always
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Ho_Chi_Minh
+      - START_DOCKER=true
+    ports:
+      - 8089:8089
+    shm_size: "2gb"
+    volumes:
+      - ./download:/config/Desktop/issac-sim:ro
+      - ./build/code-server.desktop:/etc/xdg/autostart/code-server.desktop
+      - /workspace/share/ros2-workspace:/workspace/share/ros2-workspace
+      - /workspace/certs/host.crt:/config/ssl/cert.pem:ro
+      - /workspace/certs/host.key:/config/ssl/cert.key:ro
+      - /workspace/certs/host.crt:/config/.local/share/code-server/localhost.crt:ro
+      - /workspace/certs/host.key:/config/.local/share/code-server/localhost.key:ro
+      - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
+    devices:
+      - /dev/dri:/dev/dri
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+              count: all
+
+  webtop-ubuntu-xfce-issac-510-ros2-jazzy:
+    image: ledanghuy/ubuntu2404:webtop-ubuntu-xfce-issac-510-ros2-jazzy
+    build:
+      context: build
+      dockerfile: Dockerfile.webtop-ubuntu-xfce-issac-510-ros2-jazzy
+    privileged: true
+    restart: always
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Ho_Chi_Minh
+      - START_DOCKER=true
+    ports:
+      - 8090:8089
+    shm_size: "2gb"
+    volumes:
+      - ./download:/config/Desktop/issac-sim:ro
+      - ./build/code-server.desktop:/etc/xdg/autostart/code-server.desktop
+      - /workspace/share/ros2-workspace:/workspace/share/ros2-workspace
+      - /workspace/certs/host.crt:/config/ssl/cert.pem:ro
+      - /workspace/certs/host.key:/config/ssl/cert.key:ro
+      - /workspace/certs/host.crt:/config/.local/share/code-server/localhost.crt:ro
+      - /workspace/certs/host.key:/config/.local/share/code-server/localhost.key:ro
+      - /usr/local/share/ca-certificates:/usr/local/share/ca-certificates
+    devices:
+      - /dev/dri:/dev/dri
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+              count: all

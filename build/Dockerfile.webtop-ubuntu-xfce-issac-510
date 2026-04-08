@@ -1,0 +1,5 @@
+FROM ledanghuy/ubuntu2404:webtop-ubuntu-xfce
+# COPY download /config/Desktop/issac-sim
+
+USER root
+COPY code-server.desktop /etc/xdg/autostart/code-server.desktop

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Encoding=UTF-8
+Version=0.9.4
+Type=Application
+Name=Isaac Sim
+Comment=Launch Isaac Sim
+Exec=bash isaac-sim.sh
+Icon=/config/Desktop/issac-sim/isaac-sim-standalone-5.1.0-linux-x86_64/data/icon/omni.isaac.sim.png
+OnlyShowIn=XFCE;
+RunHook=0
+StartupNotify=false
+Terminal=true
+Hidden=false
+Path=/config/Desktop/issac-sim/isaac-sim-standalone-5.1.0-linux-x86_64
